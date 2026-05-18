@@ -38,9 +38,16 @@ MEMBERS = {
 # ============================================================
 # 1: CHECKOUT — Scan items and calculate subtotal
 # ============================================================
-
-
-
+def scan_item(item, INVENTORY):
+    if item not in INVENTORY:
+        return None
+    return {"name": item, "price": INVENTORY[item]["price"]}
+def calculate_subtotal(cart):  
+    #Calculate the subtotal of items in the cart.
+    total = 0.0
+    for item in cart:
+        total += item["price"]
+    return total    
 
 # ============================================================
 # 2: INVENTORY — Check and update stock levels
